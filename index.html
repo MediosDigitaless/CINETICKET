@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineTicket — Caso 5.3</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── TOPBAR ─────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>CineTicket <span>Reserve</span></h1>
+        <p class="eyebrow">Caso 5.3 · Reserva de butacas de cine</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+
+      <!-- Temporizador de cuenta regresiva -->
+      <div id="timerBox" class="timer-box">
+        <span class="timer-icon">⏱</span>
+        <div>
+          <div class="timer-label">Completa tu pago antes de que expire el tiempo</div>
+          <div id="timerCount" class="timer-count">05:00</div>
+        </div>
+      </div>
+
+      <button id="resetBtn" class="btn-ghost" title="Vuelve la base de datos al estado inicial">↺ Reiniciar demo</button>
+    </div>
+  </header>
+
+  <!-- ── SELECTOR DE FUNCIÓN Y USUARIO ──────────────────────── -->
+  <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
+
+    <div class="panel" style="padding:14px 18px;">
+      <p class="panel-title" style="margin-bottom:10px;">Seleccioná una función</p>
+      <div id="funcionTabs" class="funcion-tabs"></div>
+    </div>
+
+    <div class="panel" style="padding:12px 18px;">
+      <p class="panel-title" style="margin-bottom:8px;">Comprando como</p>
+      <div id="usuarioTabs" class="usuario-tabs"></div>
+    </div>
+
+  </div>
+
+  <!-- ── LAYOUT PRINCIPAL ───────────────────────────────────── -->
+  <div class="layout">
+
+    <!-- COLUMNA PRINCIPAL: mapa de la sala -->
+    <div class="col-main">
+      <section class="panel">
+
+        <div class="panel-head">
+          <h2 class="panel-title" id="mapaHeader">Cargando…</h2>
+          <span id="ocupacionInfo" class="muted" style="font-family:var(--font-mono);font-size:11px;"></span>
+        </div>
+
+        <!-- Pantalla de cine (decorativa) -->
+        <div class="pantalla-wrap">
+          <div class="pantalla-bar"></div>
+          <div class="pantalla-label">pantalla</div>
+        </div>
+
+        <!-- Grilla de butacas — generada por app.js -->
+        <div id="salaGrid" class="sala-grid"></div>
+
+        <!-- Leyenda -->
+        <div class="leyenda">
+          <div class="ley-item"><span class="ley-dot ley-disponible"></span>Disponible</div>
+          <div class="ley-item"><span class="ley-dot ley-mio"></span>Seleccionada por vos</div>
+          <div class="ley-item"><span class="ley-dot ley-bloqueado"></span>Retenida (otro usuario)</div>
+          <div class="ley-item"><span class="ley-dot ley-ocupado"></span>Comprada</div>
+        </div>
+
+      </section>
+    </div><!-- /col-main -->
+
+    <!-- COLUMNA LATERAL: info de función + resumen de compra -->
+    <div class="col-side">
+
+      <!-- Info de la función seleccionada -->
+      <section class="panel">
+        <h2 class="panel-title">Detalle de función</h2>
+        <div id="funcionInfo" class="funcion-info"></div>
+      </section>
+
+      <!-- Resumen de butacas seleccionadas y botón de pago -->
+      <section class="panel">
+        <h2 class="panel-title">Tu selección</h2>
+
+        <!-- Lista de chips de butacas seleccionadas -->
+        <div id="resumenLista"></div>
+
+        <!-- Totales y botón de pago -->
+        <div id="resumenTotal"></div>
+        <div id="btnArea"></div>
+
+        <!-- Banner de error -->
+        <div id="errorBanner" class="error-banner hidden"></div>
+      </section>
+
+    </div><!-- /col-side -->
+
+    <!-- INSPECTOR TÉCNICO (ocupa todo el ancho) -->
+    <section class="panel col-inspector">
+      <div class="tabs">
+        <button class="tab active" data-tab="console">Consola backend</button>
+        <button class="tab" data-tab="request">Request JSON</button>
+        <button class="tab" data-tab="response">Response JSON</button>
+      </div>
+      <pre id="consolePane" class="pane active">// Los logs de validación, cálculo de timestamp
+// y escritura en la base de datos aparecerán aquí
+// al hacer clic sobre una butaca disponible.</pre>
+      <pre id="requestPane" class="pane">// JSON enviado por la UI a la capa de backend</pre>
+      <pre id="responsePane" class="pane">// JSON devuelto por la capa de backend</pre>
+    </section>
+
+  </div><!-- /layout -->
+
+</div><!-- /app -->
+
+<!--
+  Orden de carga:
+  1. bd.js       → loadDB, saveDB, resetDB, seedDB  (archivo renombrado como bd.js)
+  2. backend.js  → backendBloquearButaca, backendLiberarButaca, backendConfirmarCompra, backendGetMapa, backendReset
+  3. app.js      → toda la UI (usa lo anterior)
+-->
+<script src="bd.js"></script>
+<script src="backend.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
